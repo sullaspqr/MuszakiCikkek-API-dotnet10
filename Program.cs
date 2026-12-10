@@ -16,7 +16,7 @@ var app = builder.Build();
 app.MapOpenApi();
 
 // Configure the HTTP request pipeline.
-// EngedÈlyezd a statikus f·jlok kiszolg·l·s·t, ha a wwwroot-on kÌv˚l m·s mapp·t haszn·lsz:
+// Enged√©lyezd a statikus f√°jlok kiszolg√°l√°s√°t, ha a wwwroot-on k√≠v√ªl m√°s mapp√°t haszn√°lsz:
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(
@@ -30,7 +30,16 @@ app.UseCors(options => options.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader(
 app.UseAuthorization();
 app.MapScalarApiReference(options =>
 {
-    options.WithTitle("M˚szaki cikkek API");
+    options.WithTitle("M√ªszaki cikkek API");
 });
 app.MapControllers();
-app.Run("https://localhost:5000");
+// Health check Render sz√°m√°ra
+app.MapGet("/health", () => Results.Ok(new
+{
+    status = "ok",
+    application = "MuszakiCikkTipusok API"
+}));
+
+// Render PORT v√°ltoz√≥ kezel√©se
+var port = Environment.GetEnvironmentVariable("PORT") ?? "10000";
+app.Run($"http://0.0.0.0:{port}");
