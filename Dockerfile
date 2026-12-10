@@ -19,6 +19,9 @@ WORKDIR /app
 
 COPY --from=build /app/publish .
 
+# Képek könyvtárának létrehozása
+RUN mkdir -p /app/Images
+
 ENV ASPNETCORE_URLS=http://+:10000
 
 EXPOSE 10000
